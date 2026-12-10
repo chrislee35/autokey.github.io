@@ -117,6 +117,12 @@ appear in a full package install. Reproduce the reported behavior on the base
 branch first, then confirm that the PR branch fixes it or at least does not
 regress it.
 
+If you run a branch directly from its clone (``PYTHONPATH=lib ./autokey-qt``, see
+:ref:`run-from-checkout`), make sure that is the code that actually runs. Without
+``PYTHONPATH=lib`` the launcher scripts use an installed copy of AutoKey, such
+as a ``.deb`` left on the machine, and you would be testing that instead of the
+branch. Check ``--version``: it names the commit a checkout runs from.
+
 Environments
 ^^^^^^^^^^^^
 

@@ -173,21 +173,56 @@ For developers and testers, install from a clone of the repository.
 
 **Beta testers:** clone from the release tag, not from ``develop``, so that
 everyone testing a beta runs the same code and bug reports can name the exact
-version. The tag for the first 0.97.0 beta is ``v0.97.0-beta.0``. Find newer
+version. The tag for the latest 0.97.0 beta is ``v0.97.0-beta.1``. Find newer
 tags on the `releases page <https://github.com/autokey/autokey/releases>`__.
 
 .. code-block:: bash
 
    git clone https://github.com/autokey/autokey
    cd autokey
-   git checkout v0.97.0-beta.0
+   git checkout v0.97.0-beta.1
    python3 -m venv --system-site-packages ~/autokey-venv
    ~/autokey-venv/bin/pip install ".[GTK]"
 
 **Developers:** use the ``develop`` branch for the newest code. In the commands
-above, run ``git checkout develop`` instead of ``git checkout v0.97.0-beta.0``.
+above, run ``git checkout develop`` instead of ``git checkout v0.97.0-beta.1``.
 
 Use ``".[QT]"`` for the Qt front end. On GNOME, installing from source builds the Shell extension's zip file if
+``make`` and ``zip`` are available.
+
+.. _run-from-checkout:
+
+**Running from the clone without installing.** To try a clone's code without
+installing it, run the launcher scripts from the root of the clone with
+``lib`` on the module search path:
+
+.. code-block:: bash
+
+   PYTHONPATH=lib ./autokey-qt
+   PYTHONPATH=lib ./autokey-gtk
+
+.. warning::
+
+   The launcher scripts do not add ``lib`` to the search path themselves.
+   Without ``PYTHONPATH=lib``, Python imports whichever copy of AutoKey is
+   installed on the system (from a ``.deb`` package or ``pip``) and ignores your
+   checkout. If an older release is installed, you end up testing the old code.
+   If none is installed, the launcher fails with an import error.
+
+To confirm which copy is running, check the version:
+
+.. code-block:: bash
+
+   PYTHONPATH=lib ./autokey-qt --version
+
+A checkout reports the commit it runs from, for example
+``0.97.0-beta.1 (v0.97.0-beta.1-12-gabc1234, 2026-12-09 04:36:01 -0500)``. An
+installed package reports the release it was built from, for example
+``0.97.0-beta.1 (v0.97.0-beta.1, 2026-12-09 04:36:01 -0500)``. The dependencies
+still have to be installed, and an AutoKey that is already running from an
+installed copy must be quit first.
+
+On GNOME, installing from source builds the Shell extension's zip file if
 ``make`` and ``zip`` are available. The Debian packages can also be built from
 a clone with ``debian/build.sh``. The :doc:`contributing/guide` and
 :doc:`contributing/testing` pages cover the development setup in more detail.
